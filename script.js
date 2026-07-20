@@ -5,7 +5,7 @@
 const menuBtn = document.querySelector(".menu-btn");
 const nav = document.querySelector("nav");
 
-if (menuBtn) {
+if (menuBtn && nav) {
   menuBtn.addEventListener("click", () => {
     nav.classList.toggle("activo");
   });
@@ -16,7 +16,6 @@ if (menuBtn) {
 ========================== */
 
 const enlaces = document.querySelectorAll("nav a");
-
 enlaces.forEach((enlace) => {
   enlace.addEventListener("click", () => {
     nav.classList.remove("activo");
@@ -24,7 +23,7 @@ enlaces.forEach((enlace) => {
 });
 
 /* ==========================
-   ANIMACIONES AL SCROLL
+   ANIMACIONES AL HACER SCROLL
 ========================== */
 
 const elementos = document.querySelectorAll(
@@ -39,6 +38,7 @@ const observador = new IntersectionObserver(
       }
     });
   },
+
   {
     threshold: 0.2,
   },
@@ -65,23 +65,5 @@ if (botonInicio) {
     document.querySelector("#inicio").scrollIntoView({
       behavior: "smooth",
     });
-  });
-}
-
-/* ==========================
-   MODO OSCURO
-========================== */
-
-const botonModo = document.querySelector(".modo");
-
-if (botonModo) {
-  botonModo.addEventListener("click", () => {
-    document.body.classList.toggle("oscuro");
-
-    if (document.body.classList.contains("oscuro")) {
-      botonModo.textContent = "☀️";
-    } else {
-      botonModo.textContent = "🌙";
-    }
   });
 }

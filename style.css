@@ -1,15 +1,14 @@
 /* ==========================
    VARIABLES
 ========================== */
-
 :root {
   --color-principal: #2563eb;
   --color-hover: #1d4ed8;
   --color-secundario: #0f172a;
-  --color-fondo: #f8fafc;
-  --color-blanco: #ffffff;
   --color-texto: #475569;
+  --color-fondo: #f8fafc;
   --color-claro: #edf4ff;
+  --color-blanco: #ffffff;
   --sombra: 0 10px 30px rgba(0, 0, 0, 0.08);
   --radio: 20px;
 }
@@ -17,7 +16,6 @@
 /* ==========================
    RESET
 ========================== */
-
 * {
   margin: 0;
   padding: 0;
@@ -37,12 +35,12 @@ body {
 }
 
 img {
-  max-width: 100%;
+  width: 100%;
   display: block;
 }
 
 /* ==========================
-   HEADER
+ HEADER
 ========================== */
 
 .encabezado {
@@ -61,8 +59,9 @@ img {
 .encabezado h1 {
   color: var(--color-principal);
   font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
 }
+
+/* MENU */
 
 nav {
   display: flex;
@@ -77,14 +76,18 @@ nav a {
   transition: 0.3s;
 }
 
+nav a:hover {
+  color: var(--color-principal);
+}
+
 nav a::after {
   content: "";
   position: absolute;
+  bottom: -5px;
+  left: 0;
   width: 0;
   height: 2px;
   background: var(--color-principal);
-  left: 0;
-  bottom: -5px;
   transition: 0.3s;
 }
 
@@ -92,20 +95,26 @@ nav a:hover::after {
   width: 100%;
 }
 
-nav a:hover {
+/* BOTON MENU */
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
   color: var(--color-principal);
 }
 
 /* ==========================
-   HERO
+ HERO
 ========================== */
-
 .hero {
   min-height: 90vh;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 60px;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
+  gap: 60px;
   padding: 80px 8%;
 }
 
@@ -117,28 +126,21 @@ nav a:hover {
 
 .etiqueta {
   color: var(--color-principal);
-  font-size: 0.85rem;
   font-weight: 700;
+  font-size: 0.85rem;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
 .hero h2 {
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  line-height: 1.15;
-  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
 }
 
 .descripcion {
   font-size: 1.1rem;
   color: var(--color-texto);
   max-width: 600px;
-}
-
-.imagen-hero {
-  display: flex;
-
-  justify-content: center;
 }
 
 .imagen-hero img {
@@ -152,9 +154,8 @@ nav a:hover {
 }
 
 /* ==========================
-   BOTONES
+ BOTONES
 ========================== */
-
 .botones {
   display: flex;
   flex-wrap: wrap;
@@ -168,6 +169,7 @@ nav a:hover {
   font-weight: 600;
   text-decoration: none;
   transition: 0.3s;
+  text-align: center;
 }
 
 .boton {
@@ -191,7 +193,7 @@ nav a:hover {
 }
 
 /* ==========================
-   SECCIONES
+ SECCIONES
 ========================== */
 
 .seccion {
@@ -200,7 +202,7 @@ nav a:hover {
 
 .titulo-seccion {
   text-align: center;
-  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
   margin-bottom: 20px;
 }
 
@@ -209,11 +211,10 @@ nav a:hover {
   margin: auto;
   text-align: center;
   color: var(--color-texto);
-  font-size: 1.1rem;
 }
 
 /* ==========================
-   TARJETAS BENEFICIOS
+ TARJETAS
 ========================== */
 
 .tarjetas {
@@ -229,7 +230,7 @@ nav a:hover {
   text-align: center;
   border-radius: var(--radio);
   box-shadow: var(--sombra);
-  transition: 0.35s;
+  transition: 0.4s;
 }
 
 .tarjeta:hover {
@@ -243,8 +244,6 @@ nav a:hover {
 
 .tarjeta h3 {
   margin: 20px 0;
-
-  font-size: 1.4rem;
 }
 
 .tarjeta p {
@@ -252,7 +251,7 @@ nav a:hover {
 }
 
 /* ==========================
-   BUENAS PRACTICAS
+ PRACTICAS
 ========================== */
 
 .fondo-claro {
@@ -281,13 +280,8 @@ nav a:hover {
 }
 
 .practica i {
-  color: var(--color-principal);
-
   font-size: 30px;
-}
-
-.practica h3 {
-  margin-bottom: 10px;
+  color: var(--color-principal);
 }
 
 .practica p {
@@ -295,12 +289,12 @@ nav a:hover {
 }
 
 /* ==========================
-   RECURSO
+ RECURSO
 ========================== */
 
 .recurso {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 60px;
   align-items: center;
 }
@@ -312,18 +306,13 @@ nav a:hover {
   font-size: 1.1rem;
 }
 
-.bloque-visual {
-  display: flex;
-  justify-content: center;
-}
-
 .bloque-visual img {
   border-radius: 30px;
   box-shadow: var(--sombra);
 }
 
 /* ==========================
-   CTA MODERNO
+ CTA
 ========================== */
 
 .cta {
@@ -334,70 +323,42 @@ nav a:hover {
   background: linear-gradient(135deg, #2563eb, #1e40af);
   border-radius: 35px;
   color: white;
-  box-shadow: 0 20px 50px rgba(37, 99, 235, 0.25);
-  position: relative;
-  overflow: hidden;
-}
-
-/* círculo decorativo */
-.cta::before {
-  content: "";
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 50%;
-  top: -180px;
-  right: -120px;
 }
 
 .cta h2 {
-  position: relative;
-  max-width: 900px;
-  margin: 0 auto 25px;
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.2;
+  margin-bottom: 25px;
 }
 
 .cta p {
-  position: relative;
   max-width: 750px;
-  margin: 0 auto 35px;
-  font-size: 1.1rem;
+  margin: auto auto 35px;
   color: #e2e8f0;
 }
 
-.cta .boton {
-  position: relative;
-  display: inline-block;
-  background: white;
-  color: #2563eb;
-  padding: 15px 40px;
-  border-radius: 50px;
+/* ==========================
+ ANIMACIONES SCROLL
+========================== */
+
+.tarjeta,
+.practica,
+.bloque-visual,
+.cta {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.7s;
 }
 
-.cta .boton:hover {
-  background: #e2e8f0;
-  transform: translateY(-5px);
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 600px) {
-  .cta {
-    width: 90%;
-    padding: 50px 25px;
-    margin: 50px auto;
-  }
-
-  .cta h2 {
-    font-size: 2rem;
-  }
+.mostrar {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ==========================
-   FOOTER
+ FOOTER
 ========================== */
+
 footer {
   background: #0f172a;
   color: white;
@@ -411,7 +372,7 @@ footer p {
 }
 
 /* ==========================
-   RESPONSIVE TABLET
+ TABLET
 ========================== */
 
 @media (max-width: 900px) {
@@ -419,6 +380,10 @@ footer p {
   .recurso {
     grid-template-columns: 1fr;
     text-align: center;
+  }
+
+  .imagen-hero {
+    order: -1;
   }
 
   .descripcion {
@@ -432,39 +397,53 @@ footer p {
   .lista-practicas {
     grid-template-columns: 1fr;
   }
-
-  .imagen-hero {
-    order: -1;
-  }
-
-  nav {
-    gap: 15px;
-  }
 }
 
 /* ==========================
-   RESPONSIVE CELULAR
+ CELULAR
 ========================== */
 
 @media (max-width: 600px) {
   .encabezado {
+    padding: 20px 5%;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  /* MENU DESPLEGABLE */
+
+  nav {
+    position: absolute;
+
+    top: 80px;
+
+    left: 0;
+
+    width: 100%;
+
+    background: white;
+
     flex-direction: column;
+
+    align-items: center;
 
     gap: 20px;
 
-    padding: 20px;
+    padding: 30px;
+
+    transform: translateY(-150%);
+
+    transition: 0.4s;
   }
 
-  nav {
-    flex-wrap: wrap;
-
-    justify-content: center;
+  nav.activo {
+    transform: translateY(0);
   }
 
   .hero {
     padding: 50px 5%;
-
-    min-height: auto;
   }
 
   .seccion {
@@ -480,17 +459,16 @@ footer p {
   }
 
   .botones {
-    justify-content: center;
+    flex-direction: column;
   }
 
   .boton,
   .boton-secundario {
     width: 100%;
-
-    text-align: center;
   }
 
   .cta {
-    padding: 60px 5%;
+    width: 90%;
+    padding: 50px 25px;
   }
 }
